@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1074
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pastamanufacturingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1074")
+  (:iri-base "https://itonami.cloud/ns/pasta-manufacturing-coordination#")
+
+  (class :pasta-manufacturing-coordination/BatchFormulation
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/batchCode :pasta-manufacturing-coordination/productType :pasta-manufacturing-coordination/semolinaGrade :pasta-manufacturing-coordination/targetWeightKg :pasta-manufacturing-coordination/formulationTimestamp :pasta-manufacturing-coordination/isApproved])
+    (:invariant "A batch formulation cannot transition to approved state unless all ingredient ratios and semolina grade specifications satisfy the governor'")
+    (:meaning "independent-enforcement"))
+
+  (class :pasta-manufacturing-coordination/ExtrusionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/runId :pasta-manufacturing-coordination/dieConfiguration :pasta-manufacturing-coordination/throughputKgPerHour :pasta-manufacturing-coordination/materialTemperatureCelsius :pasta-manufacturing-coordination/runStartTimestamp :pasta-manufacturing-coordination/runEndTimestamp])
+    (:invariant "A drying phase is considered complete only when actual moisture content is within 0.5 percentage points of the target moisture specification")
+    (:meaning "quality-gate"))
+
+  (class :pasta-manufacturing-coordination/DryingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/phaseId :pasta-manufacturing-coordination/targetMoisturePercent :pasta-manufacturing-coordination/actualMoisturePercent :pasta-manufacturing-coordination/dryingDurationMinutes :pasta-manufacturing-coordination/phaseStartTimestamp :pasta-manufacturing-coordination/isComplete])
+    (:invariant "No allergen label may be generated for a batch whose quality inspection allergen screen result is 'fail'; the operation graph must hold unti")
+    (:meaning "safety-invariant"))
+
+  (class :pasta-manufacturing-coordination/QualityInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/inspectionId :pasta-manufacturing-coordination/measuredWeightKg :pasta-manufacturing-coordination/measuredMoisturePercent :pasta-manufacturing-coordination/allergenScreenResult :pasta-manufacturing-coordination/inspectionTimestamp :pasta-manufacturing-coordination/isConforming])
+    (:invariant "Every state transition across all object types is recorded as an immutable append-only ledger entry with timestamp and actor identity.")
+    (:meaning "audit-trail"))
+
+  (class :pasta-manufacturing-coordination/AllergenLabel
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/labelId :pasta-manufacturing-coordination/labelText :pasta-manufacturing-coordination/regulatoryStandard :pasta-manufacturing-coordination/generatedTimestamp :pasta-manufacturing-coordination/isCompliant])
+    (:invariant "A logistics shipment cannot be dispatched unless its associated allergen label is compliant and the total shipment weight matches the sum of")
+    (:meaning "logistics-gate"))
+
+  (class :pasta-manufacturing-coordination/LogisticsShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:pasta-manufacturing-coordination/DomainGovernedArtifact])
+    (:primary-key :pasta-manufacturing-coordination/entityId)
+    (:required [:pasta-manufacturing-coordination/entityId :pasta-manufacturing-coordination/shipmentId :pasta-manufacturing-coordination/destinationRegion :pasta-manufacturing-coordination/totalWeightKg :pasta-manufacturing-coordination/dispatchTimestamp :pasta-manufacturing-coordination/deliveryTimestamp :pasta-manufacturing-coordination/isDelivered])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A finished-product shipment record tracking dispatch, routing, and delivery status for a pasta batch."))
+
+  (relation :pasta-manufacturing-coordination/batchContainsExtrusionRun
+    (:from :pasta-manufacturing-coordination/BatchFormulation)
+    (:to :pasta-manufacturing-coordination/ExtrusionRun)
+    (:foreign-key :pasta-manufacturing-coordination/entityId))
+
+  (relation :pasta-manufacturing-coordination/extrusionRunFeedsDryingPhase
+    (:from :pasta-manufacturing-coordination/ExtrusionRun)
+    (:to :pasta-manufacturing-coordination/DryingPhase)
+    (:foreign-key :pasta-manufacturing-coordination/entityId))
+
+  (relation :pasta-manufacturing-coordination/dryingPhaseYieldsQualityInspection
+    (:from :pasta-manufacturing-coordination/DryingPhase)
+    (:to :pasta-manufacturing-coordination/QualityInspection)
+    (:foreign-key :pasta-manufacturing-coordination/entityId))
+
+  (relation :pasta-manufacturing-coordination/qualityInspectionTriggersAllergenLabel
+    (:from :pasta-manufacturing-coordination/QualityInspection)
+    (:to :pasta-manufacturing-coordination/AllergenLabel)
+    (:foreign-key :pasta-manufacturing-coordination/entityId))
+
+  (relation :pasta-manufacturing-coordination/allergenLabelAssignedToShipment
+    (:from :pasta-manufacturing-coordination/AllergenLabel)
+    (:to :pasta-manufacturing-coordination/LogisticsShipment)
+    (:foreign-key :pasta-manufacturing-coordination/entityId))
+
+  (action :pasta-manufacturing-coordination/approve-batch-formulation
+    (:target :pasta-manufacturing-coordination/BatchFormulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-approved action to mark a batch formulation as approved for production, enforcing ingredient ratio and semolina grade compliance."))
+
+  (action :pasta-manufacturing-coordination/log-extrusion-throughput
+    (:target :pasta-manufacturing-coordination/ExtrusionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record measured throughput and material temperature data for an extrusion run, appending to the audit ledger."))
+
+  (action :pasta-manufacturing-coordination/complete-drying-phase
+    (:target :pasta-manufacturing-coordination/DryingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a drying phase as complete after verifying that actual moisture content meets the target specification."))
+
+  (action :pasta-manufacturing-coordination/flag-nonconforming-inspection
+    (:target :pasta-manufacturing-coordination/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a quality inspection as nonconforming, triggering a hold in the operation graph and preventing downstream labeling."))
+
+  (action :pasta-manufacturing-coordination/dispatch-logistics-shipment
+    (:target :pasta-manufacturing-coordination/LogisticsShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a finished-product shipment after all upstream phases have been completed and the allergen label is compliant."))
+
+)
