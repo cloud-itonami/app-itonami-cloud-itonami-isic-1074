@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagNonconformingInspection {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allergenScreenResult: {
-      displayName: 'AllergenScreenResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,17 +29,17 @@ export namespace flagNonconformingInspection {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,35 +53,35 @@ export namespace flagNonconformingInspection {
       nullable: false;
       type: 'string';
     };
-    inspectionId: {
-      displayName: 'InspectionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    inspectionTimestamp: {
-      displayName: 'InspectionTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    isConforming: {
-      displayName: 'IsConforming';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    measuredMoisturePercent: {
-      displayName: 'MeasuredMoisturePercent';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    measuredWeightKg: {
-      displayName: 'MeasuredWeightKg';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace flagNonconformingInspection {
   };
 
   /**
-   * Flag a quality inspection as nonconforming, triggering a hold in the operation graph and preventing downstream labeling.
+   * Record a verified crosswalk edge from ISIC-1074.
    */
   export interface Params {
-    readonly allergenScreenResult?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isConforming?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measuredMoisturePercent: ActionParam.PrimitiveType<'double'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly measuredWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace flagNonconformingInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flag a quality inspection as nonconforming, triggering a hold in the operation graph and preventing downstream labeling.
+     * Record a verified crosswalk edge from ISIC-1074.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagNonconformingInspection.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagNonconformingInspection.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Flag a quality inspection as nonconforming, triggering a hold in the operation graph and preventing downstream labeling.
+ * Record a verified crosswalk edge from ISIC-1074.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [allergenScreenResult]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inspectionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [inspectionTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [isConforming]
- * @param {ActionParam.PrimitiveType<"double">} measuredMoisturePercent
- * @param {ActionParam.PrimitiveType<"double">} measuredWeightKg
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagNonconformingInspection extends ActionDefinition<flagNonconformingInspection.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagNonconformingInspection';
-    description: 'Flag a quality inspection as nonconforming, triggering a hold in the operation graph and preventing downstream labeling.';
-    displayName: 'Flag Nonconforming Inspection';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-1074.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      QualityInspection: {
+      Isic1074CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagNonconformingInspection.ParamsDefinition;
-    rid: 'ri.action.flag-nonconforming-inspection';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-nonconforming-inspection';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: flagNonconformingInspection.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'flagNonconformingInspection';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'flag-nonconforming-inspection';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagNonconformingInspection: flagNonconformingInspection = {
-  apiName: 'flagNonconformingInspection',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'flag-nonconforming-inspection',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

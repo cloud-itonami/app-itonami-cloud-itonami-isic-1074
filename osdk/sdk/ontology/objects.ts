@@ -1,6 +1,6 @@
-export { AllergenLabel } from './objects/AllergenLabel.js';
-export { BatchFormulation } from './objects/BatchFormulation.js';
-export { DryingPhase } from './objects/DryingPhase.js';
-export { ExtrusionRun } from './objects/ExtrusionRun.js';
-export { LogisticsShipment } from './objects/LogisticsShipment.js';
-export { QualityInspection } from './objects/QualityInspection.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic1074ConceptNode } from './objects/Isic1074ConceptNode.js';
+export { Isic1074CrosswalkEdge } from './objects/Isic1074CrosswalkEdge.js';
+export { Isic1074Receipt } from './objects/Isic1074Receipt.js';
+export { Isic1074SchemeEntry } from './objects/Isic1074SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
