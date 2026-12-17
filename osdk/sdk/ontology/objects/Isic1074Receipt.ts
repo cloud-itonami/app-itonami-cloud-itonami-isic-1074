@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExtrusionRun } from './ExtrusionRun.js';
+import type { Isic1074SchemeEntry } from './Isic1074SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BatchFormulation {
+export namespace Isic1074Receipt {
   export type PropertyKeys =
-    | 'batchCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'formulationTimestamp'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'productType'
-    | 'semolinaGrade'
-    | 'targetWeightKg'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly extrusionRuns: ExtrusionRun.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1074SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,9 @@ export namespace BatchFormulation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FormulationTimestamp'
-     */
-    readonly formulationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +70,39 @@ export namespace BatchFormulation {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'ReceiptId'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SemolinaGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly semolinaGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetWeightKg'
+     *   display name: 'RootCid'
      */
-    readonly targetWeightKg: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace BatchFormulation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BatchFormulation, BatchFormulation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1074Receipt, Isic1074Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatchFormulation.Props = keyof BatchFormulation.Props,
-  > = $Osdk.Instance<BatchFormulation, OPTIONS, K>;
+    K extends keyof Isic1074Receipt.Props = keyof Isic1074Receipt.Props,
+  > = $Osdk.Instance<Isic1074Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatchFormulation.Props = keyof BatchFormulation.Props,
+    K extends keyof Isic1074Receipt.Props = keyof Isic1074Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BatchFormulation extends $ObjectTypeDefinition {
+export interface Isic1074Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BatchFormulation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1074Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BatchFormulation.ObjectSet;
-    props: BatchFormulation.Props;
-    linksType: BatchFormulation.Links;
-    strictProps: BatchFormulation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BatchFormulation';
-    description: 'A single production batch specification for macaroni, noodles, or couscous including ingredient ratios, semolina sourcing, and target output weight.';
-    displayName: 'Batch Formulation';
+    objectSet: Isic1074Receipt.ObjectSet;
+    props: Isic1074Receipt.Props;
+    linksType: Isic1074Receipt.Links;
+    strictProps: Isic1074Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1074Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1074.';
+    displayName: 'ISIC-1074 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface BatchFormulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      extrusionRuns: $ObjectMetadata.Link<ExtrusionRun, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1074SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,9 @@ export interface BatchFormulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FormulationTimestamp'
-       */
-      formulationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +205,39 @@ export interface BatchFormulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'ReceiptId'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SemolinaGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      semolinaGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetWeightKg'
+       *   display name: 'RootCid'
        */
-      targetWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface BatchFormulation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BatchFormulation';
+    rid: 'ri.Isic1074Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BatchFormulation = {
+export const Isic1074Receipt = {
   type: 'object',
-  apiName: 'BatchFormulation',
+  apiName: 'Isic1074Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BatchFormulation',
+    rid: 'ri.Isic1074Receipt',
   },
-} satisfies BatchFormulation & { internalDoNotUseMetadata: { rid: string } } as BatchFormulation;
+} satisfies Isic1074Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1074Receipt;
